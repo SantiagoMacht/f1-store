@@ -110,16 +110,6 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Volcado de datos para la tabla `users`
---
-
-INSERT INTO `users` (`id_user`, `email_user`, `password`, `Nombre`) VALUES
-(2, '[santi@gmail.com]', '123', 'santi'),
-(3, 'admin@gmail.com', '1234', 'santiii'),
-(4, 'admin@gmail.com', '1234', 'santiii'),
-(5, 'adminnn@gmail.com', '$2y$10$zXRWXE/9a2MoloaDCRMk1uIG5mBSB8PmbHb5LjEME3KdiOT2adD46', 'santiii232');
-
---
 -- Índices para tablas volcadas
 --
 
@@ -141,7 +131,8 @@ ALTER TABLE `products`
 -- Indices de la tabla `users`
 --
 ALTER TABLE `users`
-  ADD PRIMARY KEY (`id_user`);
+  ADD PRIMARY KEY (`id_user`),
+  ADD UNIQUE KEY `email_user` (`email_user`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
@@ -163,7 +154,7 @@ ALTER TABLE `products`
 -- AUTO_INCREMENT de la tabla `users`
 --
 ALTER TABLE `users`
-  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

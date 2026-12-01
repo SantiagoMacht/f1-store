@@ -1,6 +1,6 @@
 <?php
 
-require_once 'app\views\productView.php';
+require_once 'app/views/productView.php';
 
 class controllerAbout{
 

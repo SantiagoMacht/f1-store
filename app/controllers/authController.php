@@ -60,8 +60,14 @@ class authController{
             $pw = $_POST['password'];
             $nombre = $_POST['name'];
 
+            if (!empty($this->model->getUserByEmail($email))) {
+                $this->view->viewInicioSesion("Ya existe un usuario con ese email");
+                die();
+            }
+
             $password = password_hash($pw, PASSWORD_DEFAULT);
             $this->model->register($email, $password, $nombre);
+            $this->view->viewInicioSesion("Usuario creado, ya podés iniciar sesión");
         }
     }
 }

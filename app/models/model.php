@@ -1,5 +1,5 @@
 <?php
-require_once "database\config.php";
+require_once "database/config.php";
  
 class Model{
 	protected $db;
@@ -92,14 +92,9 @@ class Model{
 				CREATE TABLE `users` (
 				  `id_user` int(11) NOT NULL,
 				  `email_user` varchar(50) NOT NULL,
-				  `password` varchar(255) NOT NULL
+				  `password` varchar(255) NOT NULL,
+				  `Nombre` varchar(30) NOT NULL DEFAULT ''
 				) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-				--
-				-- Volcado de datos para la tabla `users`
-				--
-
-				INSERT INTO `users` (`id_user`, `email_user`, `password`) VALUES
-				(1, 'webadmin', '$2a$12$KmzV0U0aCwQD9oyOLXCAo.mNCUOQCJQGPzyJGADWNdCnaW8DdP8O.');
 
 
 
@@ -123,7 +118,8 @@ class Model{
 				-- Indices de la tabla `users`
 				--
 				ALTER TABLE `users`
-				  ADD PRIMARY KEY (`id_user`);
+				  ADD PRIMARY KEY (`id_user`),
+				  ADD UNIQUE KEY `email_user` (`email_user`);
 
 				--
 				-- AUTO_INCREMENT de las tablas volcadas
